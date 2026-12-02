@@ -38,20 +38,51 @@ def render(template, values):
     return result
 
 
-def base_page(title, description, content, extra_scripts="", og_type="website", root="./"):
+def base_page(
+    title, description, content, page_url, extra_scripts="", og_type="website", root="./"
+):
     base = read(SRC / "layouts" / "base.html")
     json_ld = json.dumps({
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Athar Siddique",
-        "description": description,
-        "url": SITE_URL,
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": SITE_URL + "#person",
+                "name": "Athar Siddique",
+                "description": "Étudiant ingénieur en robotique à Polytech Sorbonne.",
+                "url": SITE_URL,
+                "knowsAbout": [
+                    "Robotique",
+                    "ROS 2",
+                    "Vision par ordinateur",
+                    "Systèmes embarqués",
+                    "Automatique et contrôle",
+                    "Apprentissage automatique",
+                ],
+            },
+            {
+                "@type": "WebSite",
+                "@id": SITE_URL + "#website",
+                "name": "Athar Siddique — Robotique",
+                "url": SITE_URL,
+                "inLanguage": "fr-FR",
+            },
+            {
+                "@type": "WebPage",
+                "name": title,
+                "description": description,
+                "url": page_url,
+                "inLanguage": "fr-FR",
+                "isPartOf": {"@id": SITE_URL + "#website"},
+                "about": {"@id": SITE_URL + "#person"},
+            },
+        ],
     }, ensure_ascii=False)
     return render(base, {
         "title": title,
         "description": description,
         "og_type": og_type,
-        "url": SITE_URL,
+        "url": page_url,
         "root": root,
         "extra_scripts": extra_scripts,
         "json_ld": json_ld,
@@ -98,22 +129,27 @@ def main():
         "featured_projects": featured,
         "project_cards": cards,
     }
+    page_urls = {
+        "index.html": SITE_URL,
+        "projects.html": SITE_URL + "projects.html",
+        "about.html": SITE_URL + "about.html",
+    }
     for filename in ("index.html", "projects.html", "about.html"):
         source = read(SRC / "pages" / filename)
         content = render(source, page_values)
         description = {
-            "index.html": "Portfolio d'Athar Siddique, étudiant ingénieur en robotique à Polytech Sorbonne.",
-            "projects.html": "Catalogue des projets en robotique, vision, apprentissage automatique et systèmes embarqués.",
-            "about.html": "Parcours, compétences et expériences d'Athar Siddique en ingénierie robotique.",
+            "index.html": "Athar Siddique, étudiant ingénieur en robotique à Polytech Sorbonne : projets en ROS 2, vision par ordinateur, systèmes embarqués et contrôle.",
+            "projects.html": "Découvrez les projets d'Athar Siddique en robotique, ROS 2, vision par ordinateur, intelligence artificielle et systèmes embarqués.",
+            "about.html": "Formation, compétences et expériences d'Athar Siddique, étudiant ingénieur en robotique à Polytech Sorbonne.",
         }[filename]
         title = {
-            "index.html": "Athar Siddique — Ingénieur robotique",
-            "projects.html": "Projets — Athar Siddique",
-            "about.html": "À propos — Athar Siddique",
+            "index.html": "Athar Siddique | Étudiant ingénieur en robotique",
+            "projects.html": "Projets en robotique et IA | Athar Siddique",
+            "about.html": "Profil et compétences | Athar Siddique",
         }[filename]
         extra = '<script src="./assets/js/filter.js" defer></script>' if filename == "projects.html" else ""
         (DIST / filename).write_text(
-            base_page(title, description, content, extra),
+            base_page(title, description, content, page_urls[filename], extra),
             encoding="utf-8",
         )
 
@@ -148,6 +184,7 @@ def main():
             project["title"] + " — Athar Siddique",
             project["summary"],
             content,
+            SITE_URL + "projects/" + project["slug"] + "/",
             og_type="article",
             root="../../",
         )
