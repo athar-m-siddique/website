@@ -3,10 +3,13 @@
   "title": "Titre du projet",
   "summary": "Résumé court destiné aux cartes du portfolio.",
   "description": "description.md",
+  "category": "academic",
   "domain": "robotique",
   "domainLabel": "Robotique",
   "period": "AAAA",
   "stack": ["ROS 2", "Python"],
+  "coverImage": null,
+  "gallery": [],
   "featured": false,
   "metrics": []
 }

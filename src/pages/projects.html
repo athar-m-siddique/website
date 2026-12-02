@@ -1,12 +1,19 @@
 <section class="container section">
   <p class="eyebrow">Portfolio technique</p>
   <h1>Projets & expériences</h1>
-  <div class="filters" aria-label="Filtrer les projets">
-    <button class="filter active" type="button" data-filter="all">Tous</button>
-    <button class="filter" type="button" data-filter="robotique">Robotique</button>
-    <button class="filter" type="button" data-filter="vision-ia">Vision & IA</button>
-    <button class="filter" type="button" data-filter="embarque">Embarqué</button>
-    <button class="filter" type="button" data-filter="controle">Contrôle</button>
+  <div class="filters" aria-label="Filtrer par type d'expérience">
+    <button class="filter active" type="button" data-filter-group="category" data-filter="all">Tout</button>
+    <button class="filter" type="button" data-filter-group="category" data-filter="stage">Stages</button>
+    <button class="filter" type="button" data-filter-group="category" data-filter="academic">Projets académiques</button>
+    <button class="filter" type="button" data-filter-group="category" data-filter="academic_industry">Académique & industriel</button>
+    <button class="filter" type="button" data-filter-group="category" data-filter="personal">Projets personnels</button>
+  </div>
+  <div class="filters" aria-label="Filtrer par domaine">
+    <button class="filter active" type="button" data-filter-group="domain" data-filter="all">Tous les domaines</button>
+    <button class="filter" type="button" data-filter-group="domain" data-filter="robotique">Robotique</button>
+    <button class="filter" type="button" data-filter-group="domain" data-filter="vision-ia">Vision & IA</button>
+    <button class="filter" type="button" data-filter-group="domain" data-filter="embarque">Embarqué</button>
+    <button class="filter" type="button" data-filter-group="domain" data-filter="controle">Contrôle</button>
   </div>
   <div class="card-grid" id="projects-grid">{{ project_cards }}</div>
 </section>

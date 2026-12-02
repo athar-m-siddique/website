@@ -42,15 +42,26 @@ h2 { font-size: 1.35rem; }
 .filter { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 13px; cursor: pointer; }
 .filter.active { background: var(--frost); color: var(--bg); }
 .project-card[hidden] { display: none; }
+.project-type { display: inline-block; margin: 0 0 12px; color: var(--text); font-size: 0.78rem; font-weight: 700; }
+.project-card-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 16px; }
 .project-card a { display: block; margin-top: 16px; }
 .project-detail { max-width: 1120px; margin: auto; padding: 70px 20px; }
 .project-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); max-width: 900px; }
+.project-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-top: 28px; }
 .project-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 24px; margin-top: 45px; }
 .project-content { color: var(--muted); }
-.project-content h2 { color: var(--text); }
+.project-content h2 { color: var(--text); font-size: 1.15rem; }
+.project-content h3 { color: var(--text); font-size: 1.05rem; }
+.project-content h4 { color: var(--text); font-size: 1rem; }
+.project-content img { display: block; max-width: 100%; height: auto; margin: 18px auto; border-radius: 10px; }
+.project-content ul, .project-content ol { padding-left: 1.5rem; color: var(--muted); }
 .project-meta dl { display: grid; gap: 12px; }
 .project-meta dt { color: var(--frost); font-weight: 700; }
 .project-meta dd { margin: 0 0 8px; }
+.project-gallery { margin-top: 36px; }
+.project-gallery h2 { font-size: 1.2rem; }
+.project-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.project-gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
 .metric { text-align: center; }
 .metric strong { display: block; color: var(--frost); font-size: 1.8rem; }

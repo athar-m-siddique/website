@@ -5,11 +5,14 @@
     <p class="lead">{{ summary }}</p>
   </header>
 
+  {{ cover_image }}
+
   <section class="project-grid">
     <div class="project-content">{{ description }}</div>
     <aside class="project-meta card">
       <h2>Informations</h2>
       <dl>
+        <dt>Type</dt><dd>{{ category_label }}</dd>
         <dt>Période</dt><dd>{{ period }}</dd>
         <dt>Domaine</dt><dd>{{ domain_label }}</dd>
         <dt>Technologies</dt>
@@ -18,5 +21,6 @@
     </aside>
   </section>
 
+  {{ gallery }}
   {{ metrics }}
 </article>
