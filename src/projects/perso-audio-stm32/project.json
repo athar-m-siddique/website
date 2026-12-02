@@ -1,0 +1,1 @@
+{"slug":"perso-audio-stm32","title":"Acquisition audio STM32","summary":"Acquisition audio synchronisée sur six canaux I2S avec STM32.","description":"description.md","domain":"embarque","domainLabel":"Systèmes embarqués","period":"2025","stack":["STM32","I2S","C"],"featured":false,"metrics":[{"value":"6","label":"Canaux"},{"value":"I2S","label":"Interface"}]}

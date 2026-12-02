@@ -1,0 +1,22 @@
+<article class="project-detail">
+  <header class="project-hero">
+    <p class="eyebrow">{{ domain_label }} · {{ period }}</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ summary }}</p>
+  </header>
+
+  <section class="project-grid">
+    <div class="project-content">{{ description }}</div>
+    <aside class="project-meta card">
+      <h2>Informations</h2>
+      <dl>
+        <dt>Période</dt><dd>{{ period }}</dd>
+        <dt>Domaine</dt><dd>{{ domain_label }}</dd>
+        <dt>Technologies</dt>
+        <dd><div class="badges">{{ stack_badges }}</div></dd>
+      </dl>
+    </aside>
+  </section>
+
+  {{ metrics }}
+</article>

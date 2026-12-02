@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="Athar Siddique">
+  <meta property="og:type" content="{{ og_type }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="canonical" href="{{ url }}">
+  <link rel="stylesheet" href="{{ root }}assets/css/nord-theme.css">
+  <link rel="stylesheet" href="{{ root }}assets/css/layout.css">
+  <script src="{{ root }}assets/js/theme.js" defer></script>
+  {{ extra_scripts }}
+  <script type="application/ld+json">{{ json_ld }}</script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="brand" href="{{ root }}index.html"><span>A</span> Athar Siddique</a>
+      <div class="nav-links">
+        <a href="{{ root }}index.html">Accueil</a>
+        <a href="{{ root }}projects.html">Projets</a>
+        <a href="{{ root }}about.html">À propos</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Changer le thème">◐</button>
+    </nav>
+  </header>
+  <main>{{ content }}</main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Athar Siddique · Robotique & systèmes intelligents</p>
+    </div>
+  </footer>
+</body>
+</html>

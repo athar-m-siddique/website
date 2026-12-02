@@ -1,0 +1,12 @@
+{
+  "slug": "nouveau-projet",
+  "title": "Titre du projet",
+  "summary": "Résumé court destiné aux cartes du portfolio.",
+  "description": "description.md",
+  "domain": "robotique",
+  "domainLabel": "Robotique",
+  "period": "AAAA",
+  "stack": ["ROS 2", "Python"],
+  "featured": false,
+  "metrics": []
+}
