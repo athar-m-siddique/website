@@ -1,6 +1,6 @@
 # Contexte
 
-Tandis que les cas de cancer cutanés augmentent rapidement, les disponibilités chez un dermatologue deviennent de plus en plus rares et chères. C'est pourquoi le `[Dr. Znaty](https://www.linkedin.com/in/david-znaty-102859187/)` nous a missionné lors d'un projet industriel pour développer un appareil permettant le suivi des lésions cutanées, afin de faciliter aux dermatologues.
+Tandis que les cas de cancer cutanés augmentent rapidement, les disponibilités chez un dermatologue deviennent de plus en plus rares et chères. C'est pourquoi le [Dr. Znaty](https://www.linkedin.com/in/david-znaty-102859187/) nous a missionné lors d'un projet industriel pour développer un appareil permettant le suivi des lésions cutanées, afin de faciliter aux dermatologues.
 
 # Objectif
 
