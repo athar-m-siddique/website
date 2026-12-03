@@ -434,7 +434,7 @@ def main():
     sitemap += "".join("  <url><loc>" + html.escape(url) + "</loc></url>\n" for url in urls)
     sitemap += "</urlset>\n"
     (DIST / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "sitemap.xml\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
 
     print("Build termine : " + str(len(projects)) + " projets dans dist/")
 
